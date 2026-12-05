@@ -101,7 +101,7 @@ module.exports = grammar({
           4,
           seq(any_expression($), choice(":", "|", "%"), any_expression($)),
         ),
-        prec.left(5, seq(any_expression($), ".", any_expression($))),
+        prec.left(5, seq(any_expression($), choice(".", ".!"), any_expression($))),
       ),
 
     prefix_expression: ($) =>

@@ -5,6 +5,12 @@ Operators
 plus2 = @_%0 + 2
 result = plus2.10 + plus2.20
 result2 = 10 |plus2 + 20 |plus2
+dot = a.b.c
+dot_bang = a.!b
+dot_bang_chain = a.!b.!c
+mixed_dot = a.b.!c
+mixed_bang = a.!b.c
+postfix = a.!b!
 ---
 
 (source_file
@@ -42,4 +48,49 @@ result2 = 10 |plus2 + 20 |plus2
             (binary_expression
               (const_value
                 (const_number))
-              (identifier))))))))
+              (identifier))))
+        (pair
+          (binary_expression
+            (identifier)
+            (binary_expression
+              (binary_expression
+                (identifier)
+                (identifier))
+              (identifier)))
+          (pair
+            (binary_expression
+              (identifier)
+              (binary_expression
+                (identifier)
+                (identifier)))
+            (pair
+              (binary_expression
+                (identifier)
+                (binary_expression
+                  (binary_expression
+                    (identifier)
+                    (identifier))
+                  (identifier)))
+              (pair
+                (binary_expression
+                  (identifier)
+                  (binary_expression
+                    (binary_expression
+                      (identifier)
+                      (identifier))
+                    (identifier)))
+                (pair
+                  (binary_expression
+                    (identifier)
+                    (binary_expression
+                      (binary_expression
+                        (identifier)
+                        (identifier))
+                      (identifier)))
+                  (pair
+                    (binary_expression
+                      (identifier)
+                      (postfix_expression
+                        (binary_expression
+                          (identifier)
+                          (identifier))))))))))))))
