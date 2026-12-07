@@ -91,6 +91,10 @@
           "named": true
         },
         {
+          "type": "heredoc",
+          "named": true
+        },
+        {
           "type": "paragrapth",
           "named": true
         }
@@ -107,6 +111,33 @@
       "types": [
         {
           "type": "pair",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "heredoc",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "heredoc_content",
+          "named": true
+        },
+        {
+          "type": "heredoc_end",
+          "named": true
+        },
+        {
+          "type": "heredoc_language",
+          "named": true
+        },
+        {
+          "type": "heredoc_tag",
           "named": true
         }
       ]
@@ -538,6 +569,10 @@
     "named": false
   },
   {
+    "type": "\\",
+    "named": false
+  },
+  {
     "type": "]",
     "named": false
   },
@@ -564,6 +599,22 @@
   },
   {
     "type": "const_number",
+    "named": true
+  },
+  {
+    "type": "heredoc_content",
+    "named": true
+  },
+  {
+    "type": "heredoc_end",
+    "named": true
+  },
+  {
+    "type": "heredoc_language",
+    "named": true
+  },
+  {
+    "type": "heredoc_tag",
     "named": true
   },
   {

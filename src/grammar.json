@@ -1193,6 +1193,10 @@
         {
           "type": "SYMBOL",
           "name": "cat_string"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "heredoc"
         }
       ]
     },
@@ -1320,6 +1324,53 @@
         }
       ]
     },
+    "heredoc": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "\\"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "heredoc_language"
+        },
+        {
+          "type": "IMMEDIATE_TOKEN",
+          "content": {
+            "type": "STRING",
+            "value": "\\"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "heredoc_tag"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "heredoc_content"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "SYMBOL",
+          "name": "heredoc_end"
+        }
+      ]
+    },
+    "heredoc_language": {
+      "type": "IMMEDIATE_TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "[^\\\\\\s]+"
+      }
+    },
     "comment": {
       "type": "TOKEN",
       "content": {
@@ -1349,7 +1400,20 @@
   ],
   "conflicts": [],
   "precedences": [],
-  "externals": [],
+  "externals": [
+    {
+      "type": "SYMBOL",
+      "name": "heredoc_tag"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "heredoc_content"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "heredoc_end"
+    }
+  ],
   "inline": [],
   "supertypes": [],
   "reserved": {}

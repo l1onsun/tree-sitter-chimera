@@ -13,6 +13,13 @@
 (paragrapth) @string
 (cat_string) @string
 
+; Heredoc-литералы: \lang\TAG<any text>\TAG
+; Тело подсвечивается через queries/injections.scm (инъекция языка `lang`)
+(heredoc_language) @label
+(heredoc_tag) @label
+(heredoc_end) @label
+(heredoc_content) @none
+
 ; 3. Prefix оператор @ (вместе с child) как `variable.parameter`
 ; Сначала матчим сам узел, если он начинается с "@"
 (prefix_expression

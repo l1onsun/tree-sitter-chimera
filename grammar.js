@@ -109,7 +109,13 @@ module.exports = grammar({
     postfix_expression: ($) => prec.left(5, seq(any_expression($), "!")),
 
     const_value: ($) =>
-      choice($.const_string, $.const_number, $.paragrapth, $.cat_string),
+      choice(
+        $.const_string,
+        $.const_number,
+        $.paragrapth,
+        $.cat_string,
+        $.heredoc,
+      ),
     const_number: ($) => /\d+/,
     const_string: ($) => seq('"', /[^"]*/, '"'),
     paragrapth: ($) =>
@@ -130,8 +136,27 @@ module.exports = grammar({
         "_^",
       ),
 
+    // heredoc literal: \lang\TAG<any text>\TAG
+    // The closing `\TAG` must repeat the opening tag, so the body and the
+    // closing delimiter are lexed by the external scanner (src/scanner.c),
+    // which remembers the tag while scanning.
+    heredoc: ($) =>
+      seq(
+        "\\",
+        $.heredoc_language,
+        token.immediate("\\"),
+        $.heredoc_tag,
+        optional($.heredoc_content),
+        $.heredoc_end,
+      ),
+    // language name for the embedded content, e.g. `python`
+    heredoc_language: ($) => token.immediate(/[^\\\s]+/),
+
     comment: ($) => token(seq(";", /.*/)),
   },
+  // `heredoc_tag` is scanned first and remembered in the scanner state, so
+  // that `heredoc_content` and `heredoc_end` can look for the very same tag.
+  externals: ($) => [$.heredoc_tag, $.heredoc_content, $.heredoc_end],
   extras: ($) => [
     /[\s\uFEFF\u2060\u200B]/, // Whitespace (includes spaces, tabs, newlines)
     $.comment, // Include comments

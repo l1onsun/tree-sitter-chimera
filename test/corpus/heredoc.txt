@@ -1,0 +1,136 @@
+==================
+Heredoc Basic
+==================
+
+x = \python\PYTHON
+import sys
+sys.exit(0)
+\PYTHON
+
+---
+
+(source_file
+  (pair
+    (binary_expression
+      (identifier)
+      (const_value
+        (heredoc
+          (heredoc_language)
+          (heredoc_tag)
+          (heredoc_content)
+          (heredoc_end))))))
+
+==================
+Heredoc Inline
+==================
+
+x = \py\E print(1) \E
+
+---
+
+(source_file
+  (pair
+    (binary_expression
+      (identifier)
+      (const_value
+        (heredoc
+          (heredoc_language)
+          (heredoc_tag)
+          (heredoc_content)
+          (heredoc_end))))))
+
+==================
+Heredoc Empty Body
+==================
+
+y = \py\E\E
+
+---
+
+(source_file
+  (pair
+    (binary_expression
+      (identifier)
+      (const_value
+        (heredoc
+          (heredoc_language)
+          (heredoc_tag)
+          (heredoc_end))))))
+
+==================
+Heredoc Body Ignores Chimera Syntax
+==================
+
+z = \py\END
+; not a comment
+,,, not a paragraph
+,,,
+value = \ENDX and \EN and \d+
+\END
+
+---
+
+(source_file
+  (pair
+    (binary_expression
+      (identifier)
+      (const_value
+        (heredoc
+          (heredoc_language)
+          (heredoc_tag)
+          (heredoc_content)
+          (heredoc_end))))))
+
+==================
+Heredoc Multiple With Different Tags
+==================
+
+[a \py\A
+one
+\A b \sh\B
+two
+\B]
+
+---
+
+(source_file
+  (pair
+    (list
+      (pair
+        (identifier)
+        (pair
+          (const_value
+            (heredoc
+              (heredoc_language)
+              (heredoc_tag)
+              (heredoc_content)
+              (heredoc_end)))
+          (pair
+            (identifier)
+            (pair
+              (const_value
+                (heredoc
+                  (heredoc_language)
+                  (heredoc_tag)
+                  (heredoc_content)
+                  (heredoc_end))))))))))
+
+==================
+Heredoc Unterminated
+==================
+
+x = \py\E
+never closed
+
+---
+
+(source_file
+  (pair
+    (binary_expression
+      (identifier)
+      (const_value
+        (heredoc
+          (heredoc_language)
+          (heredoc_tag)
+          (heredoc_content)
+          (MISSING heredoc_end))))))
